@@ -175,8 +175,9 @@ await runBot({
         held.set(mint, h);
       }
       const mk = marks.get(mint);
-      const vq = mk !== undefined ? mk.virtual_quote_reserves : state.curves.get(mint)?.virtual_quote_reserves;
-      const vt = mk !== undefined ? mk.virtual_token_reserves : state.curves.get(mint)?.virtual_token_reserves;
+      // Marks carry u64 decimal strings; curves carry bigints.
+      const vq = mk !== undefined ? BigInt(mk.virtual_quote_reserves) : state.curves.get(mint)?.virtual_quote_reserves;
+      const vt = mk !== undefined ? BigInt(mk.virtual_token_reserves) : state.curves.get(mint)?.virtual_token_reserves;
       if (vq === undefined || vt === undefined) continue;
       const value = sellValue(pos.token_amount, vq, vt) - tx;
       const basis = pos.cost_lamports + h.txPaid;
