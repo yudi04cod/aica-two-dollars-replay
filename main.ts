@@ -12,8 +12,9 @@
 // launch crowded by many wallets in its first slots is usually one cluster
 // waiting to dump), nobody has dumped into it yet, and the price has not
 // already run away from its create price. A position is sold whole on the
-// first of: +12% take-profit, -10% stop-loss, a trailing stop once it is up
-// 10%, 12 slots held, or the creator selling.
+// first of: a +100% take-profit (effectively letting the trailing stop bank
+// the run instead of capping it early), -10% stop-loss, a trailing stop once
+// it is up 10%, 30 slots held, or the creator selling.
 //
 // Deterministic by construction: no clock, no randomness, no environment reads.
 // Iteration is over insertion-ordered maps fed by the batch stream only.
@@ -31,15 +32,15 @@ const MIN_BUY_SOL = 0.01; // smallest buy worth paying the tx fee for
 const MIN_REAL_SOL = 0.3; // curve real SOL bounds at decision time
 const MAX_REAL_SOL = 25;
 const MAX_DEV_BUY_SOL = 2; // creator's own buys in the create slot, at most
-const MAX_BUYERS = 4; // distinct non-creator buyers seen before entry, at most
+const MAX_BUYERS = 2; // distinct non-creator buyers seen before entry, at most
 const MAX_SELL_RATIO_BPS = 10_000; // lamports sold by others / lamports bought, at most
-const MAX_RUNUP_BPS = 4000; // price now over the create price, at most (+40%)
+const MAX_RUNUP_BPS = 2000; // price now over the create price, at most (+20%)
 const BUY_SLIP_BPS = 10_000; // buys go out wide open: the price moves fast in slot 0-4
-const TP_BPS = 1200; // sell whole once the position is worth +12% over its basis
+const TP_BPS = 10000; // sell whole once the position is worth +100% over its basis
 const SL_BPS = 1000; // sell whole once it is worth -10% under its basis
 const TRAIL_ARM_BPS = 1000; // trailing stop arms once the position is up +10%
 const TRAIL_BPS = 800; // ... then sells on an 8% fall from its best value
-const MAX_HOLD = 12; // slots; never hold past this
+const MAX_HOLD = 30; // slots; never hold past this
 const STALE_SLOTS = 600; // sell when no trade has hit the coin for this long
 
 // ---- per-coin launch record -----------------------------------------------
